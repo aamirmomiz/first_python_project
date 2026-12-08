@@ -1,0 +1,132 @@
+
+import math
+
+
+class Shape:
+    def area(self):
+        raise NotImplementedError("Area method is not defined")
+
+    def perimeter(self):
+        raise NotImplementedError("Perimeter method is not defined")
+
+    def draw(self):
+        raise NotImplementedError("Draw method is not defined")
+
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+
+    def area(self):
+        return math.pi * self.r ** 2
+
+    def perimeter(self):
+        return 2 * math.pi * self.r
+
+    def draw(self):
+        print("\nCircle:\n")
+
+        for row in range(-self.r, self.r + 1):
+            for col in range(-2 * self.r, 2 * self.r + 1):
+                value = (col / 2) ** 2 + row ** 2
+
+                if abs(value - self.r ** 2) <= self.r:
+                    print("*", end="")
+                else:
+                    print(" ", end="")
+            print()
+
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+    def perimeter(self):
+        return 2 * (self.w + self.h)
+
+    def draw(self):
+        print("\nRectangle:\n")
+
+        for _ in range(self.h):
+            print("*" * self.w)
+
+
+class Triangle(Shape):
+    def __init__(self, b, h):
+        self.b = b
+        self.h = h
+
+    def area(self):
+        return (self.b * self.h) / 2
+
+    def perimeter(self):
+        hyp = math.sqrt(self.b ** 2 + self.h ** 2)
+        return self.b + self.h + hyp
+
+    def draw(self):
+        print("\nRight Triangle:\n")
+
+        for level in range(1, self.h + 1):
+            count = max(1, int(level * self.b / self.h))
+            print("*" * count)
+
+
+def run_program():
+    while True:
+        print("\n======= SHAPE CALCULATOR =======")
+        print("1. Circle")
+        print("2. Rectangle")
+        print("3. Triangle")
+        print("4. Exit")
+
+        option = input("Select a shape: ")
+
+        if option == "4":
+            print("Program terminated.")
+            break
+
+        if option not in ("1", "2", "3"):
+            print("Invalid option!")
+            continue
+
+        if option == "1":
+            radius = int(input("Enter radius: "))
+
+            if radius <= 0:
+                print("Radius must be positive!")
+                continue
+
+            obj = Circle(radius)
+
+        elif option == "2":
+            width = int(input("Enter width: "))
+            height = int(input("Enter height: "))
+
+            if width <= 0 or height <= 0:
+                print("Dimensions must be positive!")
+                continue
+
+            obj = Rectangle(width, height)
+
+        else:
+            base = int(input("Enter base: "))
+            height = int(input("Enter height: "))
+
+            if base <= 0 or height <= 0:
+                print("Dimensions must be positive!")
+                continue
+
+            obj = Triangle(base, height)
+
+        print("\nArea:", round(obj.area(), 2))
+        print("Perimeter:", round(obj.perimeter(), 2))
+
+        obj.draw()
+
+
+if __name__ == "__main__":
+    run_program()
